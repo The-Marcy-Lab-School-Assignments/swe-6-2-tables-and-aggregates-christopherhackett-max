@@ -32,15 +32,33 @@
 -- ============================================================
 -- Step 1: Create the database
 -- ============================================================
-
-
-
+DROP DATABASE IF EXISTS music_db;
+CREATE DATABASE music_db;
+\c music_db
 -- ============================================================
 -- Step 2: Create the table
 -- ============================================================
-
+CREATE TABLE music (
+    music_id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
+    artist TEXT NOT NULL,
+    genre TEXT NOT NULL,
+    year INT NOT NULL,
+    duration_seconds INT NOT NULL,
+    streams INT NOT NULL DEFAULT 0,
+    UNIQUE (title, artist)
+);
 
 
 -- ============================================================
 -- Step 3: Insert seed data (at least 8 rows)
 -- ============================================================
+INSERT INTO music (title, artist, genre, year, duration_seconds, streams) VALUES
+('Detrás de los Cerros', 'Jaguares', 'Rock en Español', 1996, 238, 37383945),
+('Afuera', 'Caifanes', 'Rock en Español', 1994, 288, 483644848),
+('Chemical Bomb', 'The Aquabats', 'Alt Rock', 1999, 188, 4726695),
+('Tamale', 'Tyler The Creator', 'Hip-Hop', 2013, 166, 129571724),
+('Super Rad', 'The Aquabats', 'Punk Rock', 1997, 182, 15666133),
+('Whats Good', 'Tyler The Creator', 'Hip-Hop', 2019, 205, 151975421),
+('El Diablo', 'Fobia', 'Rock en Español', 1991, 215, 49451416),
+('La Iguana', 'Fobia', 'Rock en Español', 1990, 258, 4773786);

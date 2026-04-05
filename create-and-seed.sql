@@ -62,3 +62,8 @@ INSERT INTO music (title, artist, genre, year, duration_seconds, streams) VALUES
 ('Whats Good', 'Tyler The Creator', 'Hip-Hop', 2019, 205, 151975421),
 ('El Diablo', 'Fobia', 'Rock en Español', 1991, 215, 49451416),
 ('La Iguana', 'Fobia', 'Rock en Español', 1990, 258, 4773786);
+
+
+-- Testing Unique Constraint
+INSERT INTO music (title, artist, genre, year, duration_seconds, streams) VALUES
+('Detrás de los Cerros', 'Jaguares', 'Rock en Español', 1996, 238, 37383945);
